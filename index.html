@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>AI LLM Icon Maker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0f172a;
+            color: #e5e7eb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .app {
+            max-width: 900px;
+            margin: auto;
+            padding: 32px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: #9ca3af;
+        }
+
+        .panel {
+            background: #020617;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: 600;
+        }
+
+        input, textarea, select, button {
+            width: 100%;
+            margin-top: 6px;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input, textarea, select {
+            background: #020617;
+            color: #e5e7eb;
+            border: 1px solid #1e293b;
+        }
+
+        button {
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .preview {
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .icon-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 200px;
+            height: 200px;
+            background: #020617;
+            border-radius: 16px;
+            border: 1px dashed #334155;
+            margin-bottom: 16px;
+        }
+
+        .footer {
+            margin-top: 48px;
+            font-size: 0.85rem;
+            color: #64748b;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+    <h1>🧠 AI LLM Icon Maker</h1>
+    <p>Describe an icon and generate a clean SVG icon instantly.</p>
+
+    <div class="panel">
+        <label>Icon Description (LLM Prompt)</label>
+        <textarea id="prompt" placeholder="Minimal lock icon for cybersecurity app"></textarea>
+
+        <label>Icon Style</label>
+        <select id="style">
+            <option value="minimal">Minimal</option>
+            <option value="outline">Outline</option>
+            <option value="bold">Bold</option>
+        </select>
+
+        <label>Primary Color</label>
+        <input type="color" id="color" value="#2563eb" />
+
+        <label>Icon Size (px)</label>
+        <input type="number" id="size" value="128" />
+
+        <button onclick="generateIcon()">Generate Icon</button>
+    </div>
+
+    <div class="preview">
+        <div class="icon-box" id="iconPreview">
+            <span style="color:#475569;">Icon Preview</span>
+        </div>
+        <button onclick="downloadSVG()">Download SVG</button>
+    </div>
+
+    <div class="footer">
+        AI LLM Icon Maker • Frontend Demo • Ready for API Integration
+    </div>
+</div>
+
+<script>
+let currentSVG = "";
+
+function generateIcon() {
+    const prompt = document.getElementById("prompt").value || "AI Icon";
+    const style = document.getElementById("style").value;
+    const color = document.getElementById("color").value;
+    const size = document.getElementById("size").value;
+
+    // Simple placeholder logic (replace with real LLM/image API later)
+    let strokeWidth = style === "bold" ? 6 : style === "outline" ? 3 : 2;
+
+    currentSVG = `
+    <svg width="${size}" height="${size}" viewBox="0 0 100 100"
+         xmlns="http://www.w3.org/2000/svg">
+        <rect x="15" y="40" width="70" height="45" rx="8"
+              fill="none"
+              stroke="${color}"
+              stroke-width="${strokeWidth}" />
+        <path d="M30 40 v-10 a20 20 0 0 1 40 0 v10"
+              fill="none"
+              stroke="${color}"
+              stroke-width="${strokeWidth}" />
+        <text x="50" y="95" text-anchor="middle"
+              font-size="6" fill="#94a3b8">
+            ${prompt.slice(0, 20)}
+        </text>
+    </svg>
+    `;
+
+    document.getElementById("iconPreview").innerHTML = currentSVG;
+}
+
+function downloadSVG() {
+    if (!currentSVG) return alert("Generate an icon first!");
+
+    const blob = new Blob([currentSVG], { type: "image/svg+xml" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ai-icon.svg";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
